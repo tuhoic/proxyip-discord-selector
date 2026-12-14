@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Runtime data & caches
+data/
+.cache/
+browser-profile/
+admin.html
+server.log
+
+# Local environment & backups
+.env
+.env.*
+!.env.example
+*.bak*
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

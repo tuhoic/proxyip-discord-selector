@@ -1,0 +1,7 @@
+node_modules
+data/results.json
+data/scanner_state.json
+data/candidates.json
+data/all.json
+.git
+.env

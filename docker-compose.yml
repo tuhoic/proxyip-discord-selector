@@ -1,0 +1,30 @@
+version: "3.8"
+
+x-bounded-logging: &bounded-logging
+  driver: local
+  options:
+    max-size: "20m"
+    max-file: "5"
+    compress: "true"
+
+services:
+  proxyip-selector:
+    build: .
+    container_name: proxyip-selector
+    ports:
+      - "8787:8787"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data
+      - ./.env:/app/.env
+      - ./src:/app/src:ro
+      - ./public:/app/public:ro
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - PORT=8787
+      - RISK_PROXY_HOST=host.docker.internal
+      - RISK_PROXY_PORT=17890
+      - CLASH_VERGE_API_URL=http://host.docker.internal:9097/providers/proxies/tuhoic
+    logging: *bounded-logging
